@@ -117,6 +117,7 @@ app.importProject = async () => {
 
 async function boot() {
   app.caps = detectCaps();
+  if (app.caps.ios) document.documentElement.classList.add('ios');
   document.documentElement.lang = app.settings.lang;
   app.sources = new SourceManager();
   app.audio = new AudioManager();

@@ -61,7 +61,7 @@ export class UI {
     $('#projName').textContent = app.project.name;
     $('#projName').title = app.t('lib.title');
     const as = $('#aspectSel');
-    as.replaceChildren(...Object.keys(ASPECTS).map((k) => h('option', { value: k, selected: k === app.project.aspect }, `${k} ${app.t('aspect.' + k)}`)));
+    as.replaceChildren(...Object.keys(ASPECTS).map((k) => h('option', { value: k, selected: k === app.project.aspect }, window.innerWidth < 760 ? k : `${k} ${app.t('aspect.' + k)}`)));
     const ss = $('#sceneSel');
     ss.replaceChildren(...app.project.scenes.map((s) => h('option', { value: s.id, selected: s.id === app.project.sceneId }, app.scenes.sceneName(s))));
     const fs = this.isFullscreen();
