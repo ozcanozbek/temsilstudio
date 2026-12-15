@@ -8,6 +8,7 @@ import { FONTS } from '../draw/objects.js';
 export const SHAPES = ['line', 'arrow', 'darrow', 'curvearrow', 'rect', 'rrect', 'circle', 'ellipse', 'diamond', 'underline', 'connector'];
 const PALETTE = ['#f8fafc', '#0f172a', '#2dd4bf', '#38bdf8', '#a78bfa', '#f472b6', '#f43f5e', '#fb923c', '#facc15', '#4ade80', '#94a3b8', '#7c2d12', '#1d4ed8', '#be123c', '#065f46', '#ff2d55'];
 
+const BOX_LABEL = (o) => !!o.w && o.type !== 'image';
 let pop = null;
 export function closePop() { pop?.remove(); pop = null; document.removeEventListener('pointerdown', outside, true); }
 function outside(e) { if (pop && !pop.contains(e.target) && !e.target.closest('[data-pop-anchor]')) closePop(); }
@@ -131,6 +132,10 @@ export class Toolbar {
     }
     if (key === 'text' || sel.some((o) => o.type === 'text' || o.label !== undefined)) {
       const ts = app.settings.styles.text;
+      if (sel.some((o) => o.label !== undefined || BOX_LABEL(o))) {
+        content.push(h('h4', null, app.t('style.textColor')));
+        content.push(h('div', { class: 'colors' }, PALETTE.map((c) => h('button', { class: s0.textColor === c ? 'on' : '', style: { background: c }, 'aria-label': c, onclick: () => set({ textColor: c }) }))));
+      }
       content.push(row(app.t('style.fontSize'), range('fontSize', 16, 200, 2, ts.fontSize)));
       content.push(row(app.t('style.font'), h('select', { class: 'field', onchange: (e) => set({ font: e.target.value }) }, Object.keys(FONTS).map((f) => h('option', { value: f, selected: (s0.font || ts.font) === f }, app.t('font.' + f))))));
     }

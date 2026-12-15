@@ -362,12 +362,12 @@ export class DrawEngine {
         const group = hit.group ? arr.filter((o) => o.group === hit.group).map((o) => o.id) : [hit.id];
         if (info.shift && this.sel?.key === layer.key) group.forEach((id) => this.sel.ids.add(id));
         else this.sel = { key: layer.key, ids: new Set(group) };
-      } else if (hit.group && this.sel.ids.size > 1 && info.tap2) {
-        // grubun içindeki tek öğeye in
-        this.sel = { key: layer.key, ids: new Set([hit.id]) };
       }
+      // zaten seçili grubun bir öğesine (sürüklemeden) dokunulursa yalnızca o öğeye in
+      this.narrow = already && !info.shift && hit.group && this.sel.ids.size > 1 ? { key: layer.key, id: hit.id } : null;
       app.emit('selection');
       if (!hit.locked) this._beginDrag('move', P);
+      else if (this.narrow) { this.sel = { key: layer.key, ids: new Set([hit.id]) }; this.narrow = null; app.emit('selection'); }
       return;
     }
     // boş alan: çerçeveyle seç
@@ -476,6 +476,8 @@ export class DrawEngine {
     const d = this.drag;
     this.drag = null;
     if (d?.moved) this.commit(d.key, d.before);
+    else if (this.narrow) { this.sel = { key: this.narrow.key, ids: new Set([this.narrow.id]) }; app.emit('selection'); }
+    this.narrow = null;
   }
 
   // ---------------- Seçim komutları ----------------
@@ -536,6 +538,11 @@ export class DrawEngine {
           // yazı boyutu ekran ölçeğinde verilir
           const layer = this.selectionLayer();
           p.fontSize = p.fontSize / M.scaleOf(layer.m) / (o.sy ?? 1);
+        }
+        if (p.color && o.w && o.style.fill) {
+          // kutu: çerçeve rengiyle birlikte içi de (saydamlığı koruyarak) boyanır
+          const f = o.style.fill;
+          p.fill = f.length === 9 ? p.color + f.slice(7) : p.color;
         }
         Object.assign(o.style, p);
       }));
