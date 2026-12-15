@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Temsil Studio</title>
+  <meta name="description" content="Temsil Studio — Düşünceden temsile, temsilden anlayışa. Kamera, kitap, ekran ve tahta ile doğaçlama anlatım stüdyosu.">
+  <meta name="theme-color" content="#05070d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Temsil">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="mode-prep">
+  <header id="topbar">
+    <div class="brand" title="Düşünceden temsile, temsilden anlayışa.">
+      <img src="icons/icon.svg" alt="" width="26" height="26">
+      <span class="brand-name">Temsil <b>Studio</b></span>
+    </div>
+    <button id="projName" class="proj-name" title="Çalışmalar"></button>
+    <span id="saveDot" class="save-dot" title=""></span>
+    <div class="top-right">
+      <select id="aspectSel" class="sel" aria-label="Ekran oranı"></select>
+      <select id="sceneSel" class="sel scene-sel" aria-label="Sahne"></select>
+      <button id="fullBtn" class="ibtn" aria-label="Tam ekran"></button>
+      <button id="setBtn" class="ibtn" aria-label="Ayarlar"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav id="toolbar" aria-label="Çizim araçları"></nav>
+    <div id="stageWrap">
+      <div id="stage">
+        <canvas id="out"></canvas>
+        <canvas id="overlay"></canvas>
+        <div id="chrome"></div>
+      </div>
+      <div id="recBadge" class="rec-badge hidden"><span class="dot"></span><span class="t">00:00</span></div>
+    </div>
+    <aside id="drawer" class="closed" aria-label="Ayarlar"></aside>
+  </main>
+
+  <footer id="bottombar"></footer>
+  <div id="miniDock" class="hidden"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <noscript>Temsil Studio JavaScript gerektirir.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
