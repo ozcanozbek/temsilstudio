@@ -364,7 +364,7 @@ export class DrawEngine {
         else this.sel = { key: layer.key, ids: new Set(group) };
       }
       // zaten seçili grubun bir öğesine (sürüklemeden) dokunulursa yalnızca o öğeye in
-      this.narrow = already && !info.shift && hit.group && this.sel.ids.size > 1 ? { key: layer.key, id: hit.id } : null;
+      this.narrow = already && !info.shift && this.sel.ids.size > 1 ? { key: layer.key, id: hit.id } : null;
       app.emit('selection');
       if (!hit.locked) this._beginDrag('move', P);
       else if (this.narrow) { this.sel = { key: layer.key, ids: new Set([hit.id]) }; this.narrow = null; app.emit('selection'); }

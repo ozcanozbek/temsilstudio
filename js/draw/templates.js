@@ -141,9 +141,16 @@ export function insertTemplate(name) {
   const v = target.view;
   const k = Math.min((v.w * 0.84) / (x1 - x0), (v.h * 0.7) / (y1 - y0));
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const gid = uid('g');
+  // zemin açık renkliyse yazı ve çizgiler koyu olsun (beyaz tahtada beyaz yazı görünmezdi)
+  const pg = target.key.startsWith('board:') ? app.project.boards.pages.find((g) => g.id === target.key.slice(6)) : null;
+  const bg = pg ? pg.bg.color : app.scenes.layout.bg;
+  const light = luminance(bg) > 0.55;
   for (const o of objs) {
-    o.group = gid;
+    // her parça bağımsızdır (ayrı seçilir/boyanır); bağlantı çizgileri kutulara bağlı kalır
+    if (light) {
+      if (o.style.textColor === '#f8fafc') o.style.textColor = '#0f172a';
+      if (o.style.color === '#e2e8f0') o.style.color = '#334155';
+    }
     if (o.type === 'connector') { o.style.width *= k; continue; }
     o.x = v.x + v.w / 2 + (o.x - cx) * k;
     o.y = v.y + v.h / 2 + (o.y - cy) * k;
@@ -154,7 +161,14 @@ export function insertTemplate(name) {
     if (o.style.fontSize) o.style.fontSize *= k;
   }
   app.draw.insertMany(target.key, objs);
+  app.draw.clearSelection(); // ilk dokunuş tek parçayı seçsin
   app.settings.tool = 'select';
   app.saveSettings();
   app.emit('tool');
+}
+
+function luminance(hex) {
+  const c = (hex || '#fff').replace('#', '');
+  const n = parseInt(c.length === 3 ? c.split('').map((x) => x + x).join('') : c.slice(0, 6), 16);
+  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
 }

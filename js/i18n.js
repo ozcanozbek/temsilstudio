@@ -32,7 +32,7 @@ const TR = {
   'font.sans': 'Sans', 'font.serif': 'Serif', 'font.naskh': 'Nesih (Arapça/Osmanlıca)', 'font.hand': 'El yazısı', 'font.mono': 'Mono',
   'temp.help': 'Açıkken yeni çizimler belirlenen süre sonunda kaybolur (anlatım sırasında bir yeri göstermek için). Kapalıyken çizimler siz silene kadar kalır ve sahneyle kaydedilir.', 'temp.on': 'Geçici işaretleme açık', 'temp.secs': 'Süre',
   'sel.actions': 'Seçim işlemleri', 'sel.delete': 'Seçileni sil', 'sel.selected': '{n} nesne seçili', 'sel.editText': 'Metni düzenle', 'sel.duplicate': 'Çoğalt', 'sel.group': 'Grupla', 'sel.ungroup': 'Grubu çöz', 'sel.lock': 'Kilitle', 'sel.unlock': 'Kilidi aç', 'sel.front': 'Öne', 'sel.back': 'Arkaya',
-  'sel.help': 'Köşe tutamaçları: boyut · üstteki yuvarlak: döndür · çift dokunuş: metni düzenle · gruptaki tek öğeyi seçmek için gruba bir kez daha dokunun (renk/yazı o öğeye uygulanır).',
+  'sel.help': 'Köşe tutamaçları: boyut · üstteki yuvarlak: döndür · çift dokunuş: metni düzenle · çoklu seçimde bir öğeye (sürüklemeden) dokunmak yalnızca onu seçer; tümünü birlikte taşımak için boş yerden çerçeveleyin, istersen Grupla.',
   'draw.editText': 'Metni düzenle', 'draw.editLabel': 'Kutu metni',
   'clear.title': 'Çizimleri temizle', 'clear.help': 'Bu sahnenin üstündeki çizimleri veya görünür tüm yüzeylerdeki (tahta sayfası, PDF/görsel, okuyucu dahil) çizimleri silebilirsiniz. Geri al ile geri getirilebilir.', 'clear.stage': 'Sahne üstü çizimler', 'clear.all': 'Görünür tüm çizimler',
   // şablonlar
