@@ -289,6 +289,32 @@ body.expanded #stage { box-shadow: none; }
   .recbtn { width: 54px; height: 54px; }
   .rtime { min-width: 40px; font-size: 12px; }
 }
+/* Telefon dikey: sahne tam genişlik, araç ve alt çubuk sahnenin üstünde yarı saydam yüzer (kayda girmez) */
+@media (max-width: 760px) and (orientation: portrait) {
+  :root { --tb: 40px; --bbh: calc(60px + var(--safe-b)); }
+  #topbar { gap: 4px; padding: 0 4px; }
+  .brand img { width: 24px; height: 24px; }
+  .proj-name, .save-dot { display: none; }
+  .top-right { margin-left: auto; gap: 4px; min-width: 0; flex: 1; justify-content: flex-end; }
+  .sel { height: 32px; font-size: 13px; padding: 2px 4px; min-width: 0; flex: 0 1 auto; }
+  #aspectSel { max-width: 76px; }
+  .scene-sel { max-width: none; flex: 1 1 auto; }
+  .top-right .ibtn { width: 34px; height: 34px; }
+  #stageWrap { align-items: flex-start; }
+  #stage { box-shadow: none; }
+  #toolbar {
+    position: absolute; left: 0; right: 0; bottom: var(--bbh); z-index: 6;
+    background: color-mix(in srgb, var(--bg2) 78%, transparent); border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  #bottombar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; height: var(--bbh); padding: 5px 6px calc(5px + var(--safe-b));
+    background: color-mix(in srgb, var(--bg2) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .sbtn { min-width: 48px; height: 48px; }
+  .recbtn { width: 50px; height: 50px; }
+  #toasts { bottom: calc(var(--bbh) + 56px); }
+}
 @media (max-width: 380px) { .sbtn .lbl { display: none; } .sbtn { min-width: 44px; } }
 /* Dikey masaüstü monitörü: uzun sahne, araç çubuğu solda, çekmece sağda */
 @media (min-width: 761px) and (orientation: portrait) {
