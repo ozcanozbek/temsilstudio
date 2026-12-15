@@ -33,19 +33,51 @@ export async function renderPage(doc, n, maxSide = 2400) {
   return { canvas, w: vp.width, h: vp.height };
 }
 
+/**
+ * PDF metnini satır ve kelime boşluklarını konuma göre kurarak çıkarır.
+ * (Parça başına boşluk eklemek "İ Ç İ NDEK İ LER" gibi bölünmelere yol açıyordu.)
+ */
 export async function extractText(blob) {
   const doc = await openPdf(blob);
-  const out = [];
+  const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const page = await doc.getPage(i);
     const tc = await page.getTextContent();
-    let line = '';
+    const lines = [];
+    let line = '', lastY = null, lastEnd = null, lastH = 10;
     for (const it of tc.items) {
-      line += it.str;
-      if (it.hasEOL) { out.push(line); line = ''; } else if (it.str && !it.str.endsWith(' ')) line += ' ';
+      if (typeof it.str !== 'string') continue;
+      const [, , , d, x, y] = it.transform;
+      const h = Math.abs(d) || it.height || lastH;
+      if (lastY !== null && Math.abs(y - lastY) > h * 0.5) {
+        lines.push({ text: line, y: lastY, h: lastH });
+        line = ''; lastEnd = null;
+      }
+      if (it.str) {
+        if (lastEnd !== null && x - lastEnd > h * 0.18 && !line.endsWith(' ') && !it.str.startsWith(' ')) line += ' ';
+        line += it.str;
+        lastEnd = x + (it.width || 0);
+      }
+      lastY = y; lastH = h;
     }
-    if (line.trim()) out.push(line);
-    out.push('');
+    if (line.trim()) lines.push({ text: line, y: lastY, h: lastH });
+    // satırları paragraflara topla: büyük dikey boşluk = yeni paragraf
+    let out = '', prev = null;
+    for (const l of lines) {
+      let t = l.text.replace(/\s+/g, ' ').trim();
+      // Arapça "sunum biçimi" harfleri görsel sırada gelir: mantıksal sıraya çevir
+      if (/[\uFB50-\uFDFF\uFE70-\uFEFF]/.test(t)) t = [...t].reverse().join('').normalize('NFKC');
+      // içindekiler noktalı çizgileri satırı taşırmasın
+      t = t.replace(/(\s*[.·…_]){5,}\s*/g, ' … ');
+      if (!t) { prev = null; continue; }
+      if (prev) {
+        const gap = Math.abs(prev.y - l.y);
+        out += gap > prev.h * 1.9 ? '\n\n' : '\n';
+      }
+      out += t;
+      prev = l;
+    }
+    pages.push(out);
   }
-  return out.join('\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  return pages.join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
 }

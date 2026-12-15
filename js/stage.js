@@ -335,7 +335,7 @@ export class Stage {
         const mk = (mode, label) => btn(label, t('reader.mark.' + mode), () => { app.state.readerMark = rm === mode ? null : mode; this.renderChrome(); app.emit('readerMark'); }, rm === mode ? 'on' : '');
         bar.append(mk('hl', 'A̲'), mk('sent', '“…”'), mk('ul', 'U̲'), mk('zoom', '⌕'));
       }
-      if (win.zoom > 1.001 || win.panX || win.panY) if (id !== 'board') bar.append(btn('1×', t('win.resetView'), () => app.comp.resetView(id, win)));
+      if (Math.abs(win.zoom - 1) > 0.001 || win.panX || win.panY) if (id !== 'board') bar.append(btn('1×', t('win.resetView'), () => app.comp.resetView(id, win)));
       bar.append(btn(win.locked ? '🔒' : '🔓', t('win.lock'), () => { win.locked = !win.locked; app.scenes.changed('layout'); this.renderChrome(); }, win.locked ? 'on' : ''));
       bar.append(btn('⚙', t('win.settings'), () => { this.selectWin(id); app.ui.openPanel('win'); }));
       const node = h('div', { class: 'win' + (app.state.activeWin === id ? ' active' : '') + (live ? '' : ' off'), 'data-win': id }, bar);
