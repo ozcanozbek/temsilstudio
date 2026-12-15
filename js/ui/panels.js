@@ -181,7 +181,7 @@ export class Panels {
         h('h4', { style: { margin: '4px 0 0' } }, t('src.' + id) + ' — ' + t('status.' + s.status)),
         s.error ? note(s.error, 'err') : null,
         h('div', { class: 'btns' },
-          live ? btn(t('src.stop'), () => S.stop(id)) : btn(t('src.start'), () => app.ui.activateSource(id), 'pri'),
+          live ? btn(t('src.stop'), () => S.stop(id)) : btn(t('src.start'), () => app.ui.activateSource(id, { start: true }), 'pri'),
           live ? btn(s.frozen ? t('win.unfreeze') : t('win.freeze'), () => (s.frozen ? S.unfreeze(id) : S.freeze(id))) : null,
           btn('⟲ 90°', () => S.rotate(id, -1)), btn('⟳ 90°', () => S.rotate(id, 1))),
         row(t('src.device'), h('select', { onchange: (e) => { pref.deviceId = e.target.value; app.saveSettings(); if (live || s.status === 'paused') S.startCamera(id, { deviceId: e.target.value }); } },
@@ -212,7 +212,7 @@ export class Panels {
       note(t('src.altHelp')),
       h('h4', { style: { margin: '8px 0 0' } }, t('src.screen') + ' — ' + t('status.' + S.get('screen').status)),
       app.caps.getDisplayMedia
-        ? h('div', { class: 'btns' }, S.isLive('screen') ? btn(t('src.stop'), () => S.stop('screen')) : btn(t('src.shareScreen'), () => app.ui.activateSource('screen'), 'pri'), S.isLive('screen') ? btn(t('src.change'), () => S.startScreen()) : null)
+        ? h('div', { class: 'btns' }, S.isLive('screen') ? btn(t('src.stop'), () => S.stop('screen')) : btn(t('src.shareScreen'), () => app.ui.activateSource('screen', { start: true }), 'pri'), S.isLive('screen') ? btn(t('src.change'), () => S.startScreen()) : null)
         : note(t('screen.unsupported'), 'warn'),
       note(t('screen.help')),
       h('h4', { style: { margin: '8px 0 0' } }, t('src.file')),

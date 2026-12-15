@@ -245,10 +245,16 @@ export class UI {
     }
   }
 
-  async activateSource(id) {
+  /**
+   * @param {string} id kaynak
+   * @param {{start?: boolean}} opt start: yer tutucuya/başlat düğmesine dokunuldu → hep başlat.
+   *   Alt çubuktaki düğme (start yok): görünürse gizler (kaynak kapalı olsa bile), gizliyse gösterip başlatır.
+   */
+  async activateSource(id, opt = {}) {
     const s = app.sources.get(id);
     const win = app.scenes.win(id);
     if (id === 'face' || id === 'book') {
+      if (!opt.start && win.visible) { this.setVisible(id, false); return; }
       if (s.status !== 'live') { this.setVisible(id, true); await app.sources.startCamera(id); return; }
       this.setVisible(id, !win.visible);
       return;
@@ -258,6 +264,7 @@ export class UI {
         toast(app.t('screen.unsupported'), 'warn', 6000);
         return this.activateSource('file');
       }
+      if (!opt.start && win.visible) { this.setVisible(id, false); return; }
       if (s.status !== 'live') { this.setVisible(id, true); await app.sources.startScreen(); return; }
       this.setVisible(id, !win.visible);
       return;

@@ -342,7 +342,7 @@ export class Stage {
       if (!live) {
         const small = win.w * this.cssScale < 180;
         const label = s.status === 'starting' ? t('src.starting') : s.status === 'paused' ? t('src.pausedTap') : s.status === 'error' ? (small ? '⚠' : s.error || t('src.error')) : small ? '▶' : id === 'file' ? t('src.fileTap') : t('src.offTap');
-        node.append(h('button', { class: 'win-ui win-off', onpointerdown: (e) => e.stopPropagation(), onclick: () => app.ui.activateSource(id) }, label));
+        node.append(h('button', { class: 'win-ui win-off', onpointerdown: (e) => e.stopPropagation(), onclick: () => app.ui.activateSource(id, { start: true }) }, label));
       }
       if (!win.locked) node.append(h('span', { class: 'win-ui win-resize', 'data-resize': id, title: t('win.resize') }));
       c.append(node);

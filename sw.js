@@ -1,6 +1,6 @@
 // Temsil Studio service worker: ağ öncelikli, çevrimdışı için önbellek.
 // Medya ve kayıtlar asla önbelleğe/sunucuya gitmez; yalnızca uygulama dosyaları.
-const CACHE = 'temsil-studio-v6';
+const CACHE = 'temsil-studio-v7';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'js/main.js', 'js/app.js', 'js/util.js', 'js/caps.js', 'js/db.js', 'js/i18n.js', 'js/project.js', 'js/sources.js', 'js/audio.js',
