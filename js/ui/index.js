@@ -165,16 +165,17 @@ export class UI {
     // kayıt
     const r = app.rec;
     this.timeEl = h('span', { class: 'rtime' + (r.active ? ' on' : '') }, fmtTime(r.time()));
-    items.push(h('button', { class: 'recbtn' + (r.active ? ' on' : ''), disabled: r.starting, title: t(r.active ? 'rec.stop' : 'rec.start'), html: icon(r.active ? 'stop' : 'rec', 26), onclick: () => this.toggleRec() }));
-    if (r.active) items.push(h('button', { class: 'sbtn', title: t(r.paused ? 'rec.resume' : 'rec.pause'), onclick: () => (r.paused ? r.resume() : r.pause()) }, h('span', { html: icon(r.paused ? 'play' : 'pause') }), h('span', { class: 'lbl' }, t(r.paused ? 'rec.resume' : 'rec.pause'))));
-    items.push(this.timeEl);
-    items.push(h('div', { class: 'bsep' }));
+    const recItems = [];
+    recItems.push(h('button', { class: 'recbtn' + (r.active ? ' on' : ''), disabled: r.starting, title: t(r.active ? 'rec.stop' : 'rec.start'), html: icon(r.active ? 'stop' : 'rec', 26), onclick: () => this.toggleRec() }));
+    if (r.active) recItems.unshift(h('button', { class: 'sbtn', title: t(r.paused ? 'rec.resume' : 'rec.pause'), onclick: () => (r.paused ? r.resume() : r.pause()) }, h('span', { html: icon(r.paused ? 'play' : 'pause') }), h('span', { class: 'lbl' }, t(r.paused ? 'rec.resume' : 'rec.pause'))));
+    recItems.push(this.timeEl);
     // sahne ve mod
     items.push(h('button', { class: 'sbtn', title: t('scene.quick'), 'data-pop-anchor': '1', onclick: (e) => this.scenePop(e.currentTarget) }, h('span', { html: icon('scenes') }), h('span', { class: 'lbl' }, t('srcShort.scene'))));
     const mode = app.settings.mode;
     items.push(h('button', { class: 'sbtn' + (mode === 'live' ? ' on' : ''), title: t('mode.live'), onclick: () => this.setMode(mode === 'live' ? 'prep' : 'live') }, h('span', { html: icon(mode === 'live' ? 'live' : 'prep') }), h('span', { class: 'lbl' }, t(mode === 'live' ? 'srcShort.live' : 'srcShort.prep'))));
     items.push(h('button', { class: 'sbtn', title: t('mode.broadcast'), onclick: () => this.setMode('broadcast') }, h('span', { html: icon('broadcast') }), h('span', { class: 'lbl' }, t('srcShort.broadcast'))));
-    bb.replaceChildren(...items);
+    // kayıt düğmesi her zaman görünür kalsın: kaynaklar kaydırılabilir, kayıt bölümü sabit
+    bb.replaceChildren(h('div', { class: 'bb-scroll' }, ...items), h('div', { class: 'bb-rec' }, ...recItems));
   }
 
   frameUpdate() {
